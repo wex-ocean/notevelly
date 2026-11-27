@@ -284,8 +284,18 @@ describe('App (HashBoard)', () => {
     fixture.detectChanges();
     expect(settingsBtn.getAttribute('aria-expanded')).toBe('true');
     expect(el.querySelector('#settings-menu')).toBeTruthy();
+    expect(el.querySelectorAll('#mobile-color-palette .color-dot').length).toBe(6);
+    expect(el.querySelector('#mobile-color-palette .color-dot.selected')?.getAttribute('title')).toBe('yellow');
     expect(el.querySelector('#mobile-theme-btn')?.textContent).toContain('Dark Mode');
     expect(el.querySelector('#mobile-clear-btn')?.textContent).toContain('Clear Board');
+
+    // Selecting a color inside mobile Settings keeps the menu open and updates active selection
+    const mobileDots = el.querySelectorAll<HTMLElement>('#mobile-color-palette .color-dot');
+    mobileDots[3].click(); // pink
+    fixture.detectChanges();
+    expect(el.querySelector('#settings-menu')).toBeTruthy();
+    expect(mobileDots[3].classList.contains('selected')).toBe(true);
+    expect(el.querySelectorAll<HTMLElement>('#color-palette .color-dot')[3].classList.contains('selected')).toBe(true);
 
     // Toggle theme via mobile menu item -> toggles dark mode and closes menu
     el.querySelector<HTMLButtonElement>('#mobile-theme-btn')?.click();

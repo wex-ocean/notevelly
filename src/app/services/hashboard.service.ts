@@ -132,7 +132,7 @@ export class HashboardService {
     const minX = scrollLeft + 12;
     const maxX = Math.max(minX, scrollLeft + winWidth - noteWidth - 12);
     const rawY = scrollTop + winHeight / 2 - noteHeight / 2 + (Math.random() * 40 - 20);
-    const minY = scrollTop + (winWidth < 640 ? 128 : 112);
+    const minY = scrollTop + 112;
     const maxY = Math.max(minY, scrollTop + winHeight - noteHeight - 72);
 
     const newNote: StickyNote = {
