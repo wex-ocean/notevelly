@@ -2,7 +2,7 @@
 
 <app-toast />
 
-<div id="board" class="w-full h-full min-h-screen relative overflow-visible pb-32 pt-28">
+<div id="board" class="w-full h-full min-h-screen relative overflow-x-hidden sm:overflow-visible pb-32 pt-32 min-[520px]:pt-28">
   @for (note of board.notes(); track note.id) {
     <app-sticky-note
       [note]="note"

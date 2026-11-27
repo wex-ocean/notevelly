@@ -234,4 +234,38 @@ describe('App (HashBoard)', () => {
     expect(el.querySelectorAll('#board .sticky-note').length).toBe(0);
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')).toEqual([]);
   });
+
+  it('should avoid horizontal scrollbar artifacts in navbar and keep notes inside 320px mobile viewport', () => {
+    const origWidth = window.innerWidth;
+    const origHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { value: 320, configurable: true });
+    Object.defineProperty(window, 'innerHeight', { value: 568, configurable: true });
+
+    try {
+      const fixture = TestBed.createComponent(App);
+      fixture.detectChanges();
+      const el = fixture.nativeElement as HTMLElement;
+
+      const palette = el.querySelector<HTMLElement>('#color-palette')!;
+      expect(palette.querySelectorAll('.color-dot').length).toBe(6);
+      expect(el.querySelector('.no-scrollbar')).toBeNull();
+      expect(el.querySelector('.overflow-x-auto')).toBeNull();
+
+      const board = el.querySelector<HTMLElement>('#board')!;
+      expect(board.classList.contains('overflow-x-hidden')).toBe(true);
+      expect(board.classList.contains('sm:overflow-visible')).toBe(true);
+
+      el.querySelector<HTMLButtonElement>('#add-btn')?.click();
+      fixture.detectChanges();
+
+      const noteEl = el.querySelector<HTMLElement>('#board .sticky-note')!;
+      const left = parseFloat(noteEl.style.left);
+      const width = parseFloat(noteEl.style.width);
+      expect(left).toBeGreaterThanOrEqual(12);
+      expect(left + width).toBeLessThanOrEqual(308);
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { value: origWidth, configurable: true });
+      Object.defineProperty(window, 'innerHeight', { value: origHeight, configurable: true });
+    }
+  });
 });

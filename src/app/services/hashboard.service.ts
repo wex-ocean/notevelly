@@ -126,13 +126,22 @@ export class HashboardService {
       id = `${Date.now()}-${suffix++}`;
     }
 
+    const noteWidth = 250;
+    const noteHeight = 250;
+    const rawX = scrollLeft + winWidth / 2 - noteWidth / 2 + (Math.random() * 40 - 20);
+    const minX = scrollLeft + 12;
+    const maxX = Math.max(minX, scrollLeft + winWidth - noteWidth - 12);
+    const rawY = scrollTop + winHeight / 2 - noteHeight / 2 + (Math.random() * 40 - 20);
+    const minY = scrollTop + 120;
+    const maxY = Math.max(minY, scrollTop + winHeight - noteHeight - 72);
+
     const newNote: StickyNote = {
       id,
       text: '',
-      x: scrollLeft + winWidth / 2 - 125 + (Math.random() * 40 - 20),
-      y: scrollTop + winHeight / 2 - 125 + (Math.random() * 40 - 20),
-      w: 250,
-      h: 250,
+      x: Math.min(Math.max(rawX, minX), maxX),
+      y: Math.min(Math.max(rawY, minY), maxY),
+      w: noteWidth,
+      h: noteHeight,
       color: this.selectedColorClass(),
       rot,
       zIndex: 1,

@@ -1,19 +1,21 @@
-<div class="fixed top-4 left-0 right-0 flex justify-center z-[10000] px-4 pointer-events-none">
+<div class="fixed top-4 left-0 right-0 flex justify-center z-[10000] px-2 min-[400px]:px-3 sm:px-4 pointer-events-none">
   <div
-    class="bg-white/90 dark:bg-slate-800/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 flex flex-nowrap items-center justify-between w-full max-w-5xl transition-all pointer-events-auto"
+    class="bg-white/90 dark:bg-slate-800/95 backdrop-blur-md px-3 sm:px-4 py-2.5 rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 flex flex-wrap min-[520px]:flex-nowrap items-center justify-between gap-y-2.5 gap-x-2 w-full max-w-5xl transition-all pointer-events-auto"
   >
-    <div class="flex items-center min-w-[100px]">
+    <div class="order-1 flex items-center shrink-0 sm:min-w-[100px]">
       <h1 class="font-bold text-gray-800 dark:text-white text-lg tracking-tight flex items-center gap-2">
         <span class="text-2xl">📝</span> <span class="hidden sm:inline">HashBoard</span>
       </h1>
     </div>
 
-    <div class="flex items-center gap-4 px-2 overflow-x-auto no-scrollbar">
-      <div class="flex gap-2">
+    <div
+      class="contents min-[520px]:order-2 min-[520px]:flex min-[520px]:items-center min-[520px]:max-sm:gap-3 sm:gap-4 min-[520px]:px-2"
+    >
+      <div class="order-2 min-[520px]:order-none flex items-center gap-2 shrink-0">
         <button
           id="add-btn"
           type="button"
-          class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-1.5 px-3 rounded-lg transition shadow-sm flex items-center gap-1 text-sm whitespace-nowrap"
+          class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-1.5 px-2.5 sm:px-3 rounded-lg transition shadow-sm flex items-center gap-1 text-sm whitespace-nowrap"
           (click)="board.addNote()"
         >
           <span class="text-lg leading-none">+</span> Note
@@ -22,16 +24,19 @@
         <button
           id="share-btn"
           type="button"
-          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 px-3 rounded-lg transition shadow-sm flex items-center gap-2 text-sm whitespace-nowrap"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 px-2.5 sm:px-3 rounded-lg transition shadow-sm flex items-center gap-2 text-sm whitespace-nowrap"
           (click)="board.shareBoard()"
         >
           <span>🔗</span> <span class="hidden md:inline">Share</span>
         </button>
       </div>
 
-      <div class="h-6 w-px bg-gray-300 dark:bg-slate-600"></div>
+      <div class="hidden min-[520px]:block h-6 w-px bg-gray-300 dark:bg-slate-600 shrink-0"></div>
 
-      <div class="flex gap-1.5" id="color-palette">
+      <div
+        class="order-4 min-[520px]:order-none w-full min-[520px]:w-auto flex items-center justify-center gap-2.5 min-[520px]:gap-1.5 shrink-0"
+        id="color-palette"
+      >
         @for (color of board.colorOptions; track color.id) {
           <div
             class="color-dot {{ color.class }}"
@@ -43,11 +48,11 @@
       </div>
     </div>
 
-    <div class="flex items-center gap-2 justify-end min-w-[80px]">
+    <div class="order-3 flex items-center gap-1 sm:gap-2 justify-end shrink-0 sm:min-w-[80px]">
       <button
         id="theme-btn"
         type="button"
-        class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-slate-700 transition"
+        class="p-1.5 sm:p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-slate-700 transition"
         title="Toggle Dark Mode"
         (click)="board.toggleTheme()"
       >
@@ -87,7 +92,7 @@
       <button
         id="clear-btn"
         type="button"
-        class="p-2 rounded-full text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-slate-700 transition"
+        class="p-1.5 sm:p-2 rounded-full text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-slate-700 transition"
         title="Clear Board"
         (click)="board.clearBoard()"
       >
