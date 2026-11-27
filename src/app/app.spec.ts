@@ -28,12 +28,16 @@ describe('App (HashBoard)', () => {
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('HashBoard');
+    expect(el.querySelector('h1')?.textContent).toContain('Notevelly');
+    expect(el.querySelector('h1')?.textContent).not.toContain('📝');
+    expect(el.querySelector('#brand-logo')?.tagName.toLowerCase()).toBe('svg');
+    expect(el.querySelector('#brand-logo')?.getAttribute('viewBox')).toBe('0 0 32 32');
     expect(el.querySelector('#add-btn')?.textContent).toContain('Note');
     expect(el.querySelector('#share-btn')?.textContent).toContain('Share');
     expect(el.querySelectorAll('#color-palette .color-dot').length).toBe(6);
     expect(el.querySelector('#color-palette .color-dot.selected')?.getAttribute('title')).toBe('yellow');
     expect(el.querySelector('#year')?.textContent).toBe(String(new Date().getFullYear()));
+    expect(el.querySelector('footer')?.textContent).toContain('Notevelly');
     expect(el.querySelector('footer')?.textContent).toContain('OCEAN');
     expect(el.querySelector('#board')).toBeTruthy();
     expect(el.querySelector('#toast')).toBeTruthy();
