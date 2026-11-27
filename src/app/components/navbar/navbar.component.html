@@ -1,6 +1,6 @@
 <div class="fixed top-4 left-0 right-0 flex justify-center z-[10000] px-2 min-[400px]:px-3 sm:px-4 pointer-events-none">
   <div
-    class="bg-white/90 dark:bg-slate-800/95 backdrop-blur-md px-3 sm:px-4 py-2.5 rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 flex flex-wrap min-[520px]:flex-nowrap items-center justify-between gap-y-2.5 gap-x-2 w-full max-w-5xl transition-all pointer-events-auto"
+    class="bg-white/90 dark:bg-slate-800/95 backdrop-blur-md px-3.5 sm:px-4 py-2.5 rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-2.5 sm:gap-y-0 gap-x-2 w-full max-w-5xl transition-all pointer-events-auto"
   >
     <div class="order-1 flex items-center shrink-0 sm:min-w-[100px]">
       <h1 class="font-bold text-gray-800 dark:text-white text-lg tracking-tight flex items-center gap-2">
@@ -8,14 +8,12 @@
       </h1>
     </div>
 
-    <div
-      class="contents min-[520px]:order-2 min-[520px]:flex min-[520px]:items-center min-[520px]:max-sm:gap-3 sm:gap-4 min-[520px]:px-2"
-    >
-      <div class="order-2 min-[520px]:order-none flex items-center gap-2 shrink-0">
+    <div class="contents sm:order-2 sm:flex sm:items-center sm:gap-4 sm:px-2">
+      <div class="order-2 sm:order-none flex items-center gap-2 shrink-0">
         <button
           id="add-btn"
           type="button"
-          class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-1.5 px-2.5 sm:px-3 rounded-lg transition shadow-sm flex items-center gap-1 text-sm whitespace-nowrap"
+          class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold h-9 sm:h-auto py-1.5 px-3 rounded-lg transition shadow-sm flex items-center justify-center gap-1 text-sm whitespace-nowrap"
           (click)="board.addNote()"
         >
           <span class="text-lg leading-none">+</span> Note
@@ -24,17 +22,17 @@
         <button
           id="share-btn"
           type="button"
-          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 px-2.5 sm:px-3 rounded-lg transition shadow-sm flex items-center gap-2 text-sm whitespace-nowrap"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-9 sm:h-auto py-1.5 px-3 rounded-lg transition shadow-sm flex items-center justify-center gap-2 text-sm whitespace-nowrap"
           (click)="board.shareBoard()"
         >
           <span>🔗</span> <span class="hidden md:inline">Share</span>
         </button>
       </div>
 
-      <div class="hidden min-[520px]:block h-6 w-px bg-gray-300 dark:bg-slate-600 shrink-0"></div>
+      <div class="hidden sm:block h-6 w-px bg-gray-300 dark:bg-slate-600 shrink-0"></div>
 
       <div
-        class="order-4 min-[520px]:order-none w-full min-[520px]:w-auto flex items-center justify-center gap-2.5 min-[520px]:gap-1.5 shrink-0"
+        class="order-4 sm:order-none w-full sm:w-auto flex items-center justify-center gap-3 sm:gap-1.5 pt-2 sm:pt-0 border-t border-gray-200/70 dark:border-slate-700/70 sm:border-t-0 shrink-0"
         id="color-palette"
       >
         @for (color of board.colorOptions; track color.id) {
@@ -48,67 +46,155 @@
       </div>
     </div>
 
-    <div class="order-3 flex items-center gap-1 sm:gap-2 justify-end shrink-0 sm:min-w-[80px]">
-      <button
-        id="theme-btn"
-        type="button"
-        class="p-1.5 sm:p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-slate-700 transition"
-        title="Toggle Dark Mode"
-        (click)="board.toggleTheme()"
-      >
-        <svg
-          id="icon-sun"
-          class="w-5 h-5"
-          [class.hidden]="!board.isDark()"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+    <div class="order-3 flex items-center gap-2 justify-end shrink-0 sm:min-w-[80px]">
+      <!-- Mobile Settings Menu (< 640px) -->
+      <div #settingsContainer class="relative sm:hidden">
+        <button
+          id="settings-btn"
+          type="button"
+          class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-slate-700 transition"
+          title="Settings"
+          aria-label="Settings"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="settingsOpen()"
+          (click)="toggleSettings($event)"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-          ></path>
-        </svg>
-        <svg
-          id="icon-moon"
-          class="w-5 h-5"
-          [class.block]="!board.isDark()"
-          [class.hidden]="board.isDark()"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-          ></path>
-        </svg>
-      </button>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            ></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
 
-      <button
-        id="clear-btn"
-        type="button"
-        class="p-1.5 sm:p-2 rounded-full text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-slate-700 transition"
-        title="Clear Board"
-        (click)="board.clearBoard()"
-      >
-        <svg
-          class="w-5 h-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+        @if (settingsOpen()) {
+          <div
+            id="settings-menu"
+            role="menu"
+            class="absolute right-0 top-full mt-2 w-48 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-xl border border-gray-200 dark:border-slate-700 py-1.5 z-[10002]"
+          >
+            <button
+              id="mobile-theme-btn"
+              type="button"
+              role="menuitem"
+              class="w-full px-3.5 py-2.5 text-left text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700/80 flex items-center gap-2.5 transition"
+              (click)="onMobileToggleTheme()"
+            >
+              @if (board.isDark()) {
+                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                  ></path>
+                </svg>
+                <span>Light Mode</span>
+              } @else {
+                <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                  ></path>
+                </svg>
+                <span>Dark Mode</span>
+              }
+            </button>
+
+            <div class="my-1 border-t border-gray-200/70 dark:border-slate-700/70"></div>
+
+            <button
+              id="mobile-clear-btn"
+              type="button"
+              role="menuitem"
+              class="w-full px-3.5 py-2.5 text-left text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 flex items-center gap-2.5 transition"
+              (click)="onMobileClearBoard()"
+            >
+              <svg
+                class="w-4 h-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Clear Board</span>
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- Desktop Inline Secondary Actions (640px+) -->
+      <div class="hidden sm:flex items-center gap-2">
+        <button
+          id="theme-btn"
+          type="button"
+          class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-slate-700 transition"
+          title="Toggle Dark Mode"
+          (click)="board.toggleTheme()"
         >
-          <polyline points="3 6 5 6 21 6"></polyline>
-          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-        </svg>
-      </button>
+          <svg
+            id="icon-sun"
+            class="w-5 h-5"
+            [class.hidden]="!board.isDark()"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            ></path>
+          </svg>
+          <svg
+            id="icon-moon"
+            class="w-5 h-5"
+            [class.block]="!board.isDark()"
+            [class.hidden]="board.isDark()"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            ></path>
+          </svg>
+        </button>
+
+        <button
+          id="clear-btn"
+          type="button"
+          class="p-2 rounded-full text-gray-400 hover:text-red-500 hover:bg-gray-100 dark:hover:bg-slate-700 transition"
+          title="Clear Board"
+          (click)="board.clearBoard()"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </div>

@@ -268,4 +268,59 @@ describe('App (HashBoard)', () => {
       Object.defineProperty(window, 'innerHeight', { value: origHeight, configurable: true });
     }
   });
+
+  it('should toggle mobile Settings menu, trigger theme/clear actions, and close on outside click or Escape', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const settingsBtn = el.querySelector<HTMLButtonElement>('#settings-btn')!;
+    expect(settingsBtn).toBeTruthy();
+    expect(settingsBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(el.querySelector('#settings-menu')).toBeNull();
+
+    // Open menu
+    settingsBtn.click();
+    fixture.detectChanges();
+    expect(settingsBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(el.querySelector('#settings-menu')).toBeTruthy();
+    expect(el.querySelector('#mobile-theme-btn')?.textContent).toContain('Dark Mode');
+    expect(el.querySelector('#mobile-clear-btn')?.textContent).toContain('Clear Board');
+
+    // Toggle theme via mobile menu item -> toggles dark mode and closes menu
+    el.querySelector<HTMLButtonElement>('#mobile-theme-btn')?.click();
+    fixture.detectChanges();
+    expect(document.body.classList.contains('dark')).toBe(true);
+    expect(el.querySelector('#settings-menu')).toBeNull();
+
+    // Re-open -> label switches to Light Mode; clicking outside closes menu
+    settingsBtn.click();
+    fixture.detectChanges();
+    expect(el.querySelector('#mobile-theme-btn')?.textContent).toContain('Light Mode');
+    document.body.click();
+    fixture.detectChanges();
+    expect(el.querySelector('#settings-menu')).toBeNull();
+
+    // Re-open -> Escape closes menu
+    settingsBtn.click();
+    fixture.detectChanges();
+    expect(el.querySelector('#settings-menu')).toBeTruthy();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(el.querySelector('#settings-menu')).toBeNull();
+
+    // Re-open -> Clear Board triggers confirmation, clears notes, and closes menu
+    el.querySelector<HTMLButtonElement>('#add-btn')?.click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('#board .sticky-note').length).toBe(1);
+
+    settingsBtn.click();
+    fixture.detectChanges();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
+    el.querySelector<HTMLButtonElement>('#mobile-clear-btn')?.click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('#settings-menu')).toBeNull();
+    expect(el.querySelectorAll('#board .sticky-note').length).toBe(0);
+  });
 });

@@ -105,6 +105,7 @@ textarea.note-content::-webkit-scrollbar-thumb {
 
 .color-dot.selected {
     border-color: #6366f1;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
     transform: scale(1.1);
 }
 
